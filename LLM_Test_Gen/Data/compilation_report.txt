@@ -1,0 +1,557 @@
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/CharRangeGetStartTest.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+import static org.junit.Assert.assertEquals;
+import org.apache.commons.lang3.CharRange;
+import org.junit.Before;
+import org.junit.Test;
+
+public class CharRangeGetStartTest {
+
+    private CharRange charRange;
+
+    @Before
+    public void setUp() {
+        charRange = new CharRange('a', 'z'); // Example initialization
+    }
+
+    @Test
+    public void testGetStart() {
+        char expectedStart = 'a'; // Expected start character
+        char actualStart = charRange.getStart(); // Call the method under test
+        assertEquals(expectedStart, actualStart); // Assert that the actual output matches the expected output
+    }
+}
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/CharRangeGetStartTest.java:14: error: constructor CharRange in class CharRange cannot be applied to given types;
+        charRange = new CharRange('a', 'z'); // Example initialization
+                    ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+1 error
+-------------------------------
+
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/ContainsAnyTest.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+import org.apache.commons.lang3.CharSetUtils;
+import org.junit.Test;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+public class ContainsAnyTest {
+
+    @Test
+    public void testContainsAny_NullStringAndNullSet() {
+        try {
+            assertFalse(CharSetUtils.containsAny(null, null));
+        } catch (Exception e) {
+            // Handle possible exception if any
+        }
+    }
+
+    @Test
+    public void testContainsAny_EmptyStringAndAnySet() {
+        try {
+            assertFalse(CharSetUtils.containsAny("", new String[]{"a", "b", "c"}));
+        } catch (Exception e) {
+            // Handle possible exception if any
+        }
+    }
+
+    @Test
+    public void testContainsAny_NonEmptyStringAndNullSet() {
+        try {
+            assertFalse(CharSetUtils.containsAny("hello", null));
+        } catch (Exception e) {
+            // Handle possible exception if any
+        }
+    }
+
+    @Test
+    public void testContainsAny_NonEmptyStringAndEmptySet() {
+        try {
+            assertFalse(CharSetUtils.containsAny("hello", ""));
+        } catch (Exception e) {
+            // Handle possible exception if any
+        }
+    }
+
+    @Test
+    public void testContainsAny_StringContainsCharactersInSet() {
+        try {
+            assertTrue(CharSetUtils.containsAny("hello", "k-p"));
+        } catch (Exception e) {
+            // Handle possible exception if any
+        }
+    }
+
+    @Test
+    public void testContainsAny_StringDoesNotContainCharactersInSet() {
+        try {
+            assertFalse(CharSetUtils.containsAny("hello", "a-d"));
+        } catch (Exception e) {
+            // Handle possible exception if any
+        }
+    }
+}
+
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/ContainsAnyTest.java:13: error: cannot find symbol
+            assertFalse(CharSetUtils.containsAny(null, null));
+                                    ^
+  symbol:   method containsAny(<null>,<null>)
+  location: class CharSetUtils
+src/test/java/org/apache/commons/lang3/ContainsAnyTest.java:22: error: cannot find symbol
+            assertFalse(CharSetUtils.containsAny("", new String[]{"a", "b", "c"}));
+                                    ^
+  symbol:   method containsAny(String,String[])
+  location: class CharSetUtils
+src/test/java/org/apache/commons/lang3/ContainsAnyTest.java:31: error: cannot find symbol
+            assertFalse(CharSetUtils.containsAny("hello", null));
+                                    ^
+  symbol:   method containsAny(String,<null>)
+  location: class CharSetUtils
+src/test/java/org/apache/commons/lang3/ContainsAnyTest.java:40: error: cannot find symbol
+            assertFalse(CharSetUtils.containsAny("hello", ""));
+                                    ^
+  symbol:   method containsAny(String,String)
+  location: class CharSetUtils
+src/test/java/org/apache/commons/lang3/ContainsAnyTest.java:49: error: cannot find symbol
+            assertTrue(CharSetUtils.containsAny("hello", "k-p"));
+                                   ^
+  symbol:   method containsAny(String,String)
+  location: class CharSetUtils
+src/test/java/org/apache/commons/lang3/ContainsAnyTest.java:58: error: cannot find symbol
+            assertFalse(CharSetUtils.containsAny("hello", "a-d"));
+                                    ^
+  symbol:   method containsAny(String,String)
+  location: class CharSetUtils
+6 errors
+-------------------------------
+
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/CharRangeToStringTest.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+import org.apache.commons.lang3.CharRange;
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class CharRangeToStringTest {
+
+    @Test
+    public void testToString_NegatedRange() {
+        CharRange range = new CharRange('a', 'z'); // Assume not negated
+        String result = range.toString();
+        assertEquals("a-z", result);
+    }
+
+    @Test
+    public void testToString_SingleCharacter() {
+        CharRange range = new CharRange('a', 'a'); // Single character range
+        String result = range.toString();
+        assertEquals("a", result);
+    }
+
+    @Test
+    public void testToString_NegatedCharacterRange() {
+        CharRange range = new CharRange('a', 'z'); // Assume negated range
+        // Mocking isNegated to return true
+        // You may need to adjust the method to allow for testing negated ranges
+        String result = range.toString();
+        assertEquals("^a-z", result);
+    }
+
+    @Test
+    public void testToString_NotSetIToString() {
+        CharRange range = new CharRange('x', 'y'); // Normal range
+        String result = range.toString();
+        assertEquals("x-y", result);
+    }
+}
+
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/CharRangeToStringTest.java:11: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range = new CharRange('a', 'z'); // Assume not negated
+                          ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeToStringTest.java:18: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range = new CharRange('a', 'a'); // Single character range
+                          ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeToStringTest.java:25: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range = new CharRange('a', 'z'); // Assume negated range
+                          ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeToStringTest.java:34: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range = new CharRange('x', 'y'); // Normal range
+                          ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+4 errors
+-------------------------------
+
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/CharRangeEqualsTest.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+
+import org.apache.commons.lang3.CharRange;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class CharRangeEqualsTest {
+
+    @Test
+    public void testEquals_SameObject() {
+        CharRange range = new CharRange('a', 'z');
+        assertTrue(range.equals(range));
+    }
+
+    @Test
+    public void testEquals_DifferentType() {
+        CharRange range = new CharRange('a', 'z');
+        String notACharRange = "Not a CharRange";
+        assertFalse(range.equals(notACharRange));
+    }
+
+    @Test
+    public void testEquals_DifferentStart() {
+        CharRange range1 = new CharRange('a', 'z');
+        CharRange range2 = new CharRange('b', 'z');
+        assertFalse(range1.equals(range2));
+    }
+
+    @Test
+    public void testEquals_DifferentEnd() {
+        CharRange range1 = new CharRange('a', 'z');
+        CharRange range2 = new CharRange('a', 'y');
+        assertFalse(range1.equals(range2));
+    }
+
+    @Test
+    public void testEquals_DifferentNegated() {
+        CharRange range1 = new CharRange('a', 'z', true);
+        CharRange range2 = new CharRange('a', 'z', false);
+        assertFalse(range1.equals(range2));
+    }
+
+    @Test
+    public void testEquals_SameValuesSameNegation() {
+        CharRange range1 = new CharRange('a', 'z', true);
+        CharRange range2 = new CharRange('a', 'z', true);
+        assertTrue(range1.equals(range2));
+    }
+
+    @Test
+    public void testEquals_SameValuesDifferentNegation() {
+        CharRange range1 = new CharRange('a', 'z', false);
+        CharRange range2 = new CharRange('a', 'z', true);
+        assertFalse(range1.equals(range2));
+    }
+}
+
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/CharRangeEqualsTest.java:12: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range = new CharRange('a', 'z');
+                          ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeEqualsTest.java:18: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range = new CharRange('a', 'z');
+                          ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeEqualsTest.java:25: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range1 = new CharRange('a', 'z');
+                           ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeEqualsTest.java:26: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range2 = new CharRange('b', 'z');
+                           ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeEqualsTest.java:32: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range1 = new CharRange('a', 'z');
+                           ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/CharRangeEqualsTest.java:33: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange range2 = new CharRange('a', 'y');
+                           ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+
+6 errors
+-------------------------------
+
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/IteratorTest.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+
+import org.apache.commons.lang3.CharRange;
+import org.junit.Test;
+import java.util.Iterator;
+
+import static org.junit.Assert.assertNotNull;
+
+public class IteratorTest {
+
+    @Test
+    public void testIterator() {
+        CharRange charRange = new CharRange('a', 'z'); // Create a CharRange from 'a' to 'z'
+        Iterator<Character> iterator = charRange.iterator();
+        assertNotNull(iterator); // Assert that the iterator is not null
+    }
+}
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/IteratorTest.java:14: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange charRange = new CharRange('a', 'z'); // Create a CharRange from 'a' to 'z'
+                              ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+1 error
+-------------------------------
+
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/IsNegatedTest.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+import static org.junit.Assert.*;
+import org.apache.commons.lang3.CharRange;
+import org.junit.Test;
+
+public class IsNegatedTest {
+
+    @Test
+    public void testIsNegatedTrue() {
+        CharRange charRange = CharRange.negate('a', 'b'); // Assuming a method to create a negated CharRange
+        assertTrue(charRange.isNegated());
+    }
+
+    @Test
+    public void testIsNegatedFalse() {
+        CharRange charRange = CharRange.range('a', 'b'); // Assuming a method to create a normal CharRange
+        assertFalse(charRange.isNegated());
+    }
+
+    @Test
+    public void testIsNegatedWithEmptyRange() {
+        CharRange charRange = CharRange.range('a', 'a'); // Assuming a method to create a CharRange with same start and end
+        assertFalse(charRange.isNegated());
+    }
+}
+
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/IsNegatedTest.java:11: error: cannot find symbol
+        CharRange charRange = CharRange.negate('a', 'b'); // Assuming a method to create a negated CharRange
+                                       ^
+  symbol:   method negate(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/IsNegatedTest.java:17: error: cannot find symbol
+        CharRange charRange = CharRange.range('a', 'b'); // Assuming a method to create a normal CharRange
+                                       ^
+  symbol:   method range(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/IsNegatedTest.java:23: error: cannot find symbol
+        CharRange charRange = CharRange.range('a', 'a'); // Assuming a method to create a CharRange with same start and end
+                                       ^
+  symbol:   method range(char,char)
+  location: class CharRange
+3 errors
+-------------------------------
+
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/getEndTest.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+import org.apache.commons.lang3.CharRange;
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class getEndTest {
+
+    @Test
+    public void testGetEnd() {
+        CharRange charRange = new CharRange('a', 'z'); // Assuming CharRange has this constructor
+        char expected = 'z';
+        char actual = charRange.getEnd();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetEndWithDifferentRange() {
+        CharRange charRange = new CharRange('A', 'Z'); // Assuming CharRange has this constructor
+        char expected = 'Z';
+        char actual = charRange.getEnd();
+        assertEquals(expected, actual);
+    }
+}
+
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/getEndTest.java:11: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange charRange = new CharRange('a', 'z'); // Assuming CharRange has this constructor
+                              ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+src/test/java/org/apache/commons/lang3/getEndTest.java:19: error: constructor CharRange in class CharRange cannot be applied to given types;
+        CharRange charRange = new CharRange('A', 'Z'); // Assuming CharRange has this constructor
+                              ^
+  required: char,char,boolean
+  found:    char,char
+  reason: actual and formal argument lists differ in length
+2 errors
+-------------------------------
+
+❌ Compilation failed for: src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java
+---- 📄 Source Code ----
+package org.apache.commons.lang3;
+
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import org.apache.commons.lang3.CharRange;
+import org.junit.Test;
+
+public class CharRangeContainsTest2 {
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testContainsWithNullRange() {
+        CharRange charRange = CharRange.lowerBound('a', false); // example range
+        charRange.contains(null);
+    }
+
+    @Test
+    public void testContainsWithNonOverlappingRange() {
+        CharRange charRange = CharRange.between('a', 'z');
+        CharRange testRange = CharRange.between('A', 'Z');
+        assertFalse(charRange.contains(testRange));
+    }
+
+    @Test
+    public void testContainsWithOverlappingRange() {
+        CharRange charRange = CharRange.between('a', 'z');
+        CharRange testRange = CharRange.between('b', 'c');
+        assertTrue(charRange.contains(testRange));
+    }
+
+    @Test
+    public void testContainsWithNegatedRange() {
+        CharRange charRange = CharRange.between('a', 'z').negate();
+        CharRange testRange = CharRange.between('b', 'c');
+        assertTrue(charRange.contains(testRange));
+    }
+
+    @Test
+    public void testContainsWithFullyContainedRange() {
+        CharRange charRange = CharRange.between('a', 'z');
+        CharRange testRange = CharRange.between('a', 'z');
+        assertTrue(charRange.contains(testRange));
+    }
+
+    @Test
+    public void testContainsWithEdgeCases() {
+        CharRange charRange = CharRange.between('a', 'z');
+        CharRange testRangeStart = CharRange.between('a', 'a');
+        CharRange testRangeEnd = CharRange.between('z', 'z');
+        assertTrue(charRange.contains(testRangeStart));
+        assertTrue(charRange.contains(testRangeEnd));
+    }
+}
+
+
+---- ❗ Compiler Errors ----
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:14: error: cannot find symbol
+        CharRange charRange = CharRange.lowerBound('a', false); // example range
+                                       ^
+  symbol:   method lowerBound(char,boolean)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:20: error: cannot find symbol
+        CharRange charRange = CharRange.between('a', 'z');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:21: error: cannot find symbol
+        CharRange testRange = CharRange.between('A', 'Z');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:27: error: cannot find symbol
+        CharRange charRange = CharRange.between('a', 'z');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:28: error: cannot find symbol
+        CharRange testRange = CharRange.between('b', 'c');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:34: error: cannot find symbol
+        CharRange charRange = CharRange.between('a', 'z').negate();
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:35: error: cannot find symbol
+        CharRange testRange = CharRange.between('b', 'c');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:41: error: cannot find symbol
+        CharRange charRange = CharRange.between('a', 'z');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:42: error: cannot find symbol
+        CharRange testRange = CharRange.between('a', 'z');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:48: error: cannot find symbol
+        CharRange charRange = CharRange.between('a', 'z');
+                                       ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:49: error: cannot find symbol
+        CharRange testRangeStart = CharRange.between('a', 'a');
+                                            ^
+  symbol:   method between(char,char)
+  location: class CharRange
+src/test/java/org/apache/commons/lang3/CharRangeContainsTest2.java:50: error: cannot find symbol
+        CharRange testRangeEnd = CharRange.between('z', 'z');
+                                          ^
+  symbol:   method between(char,char)
+  location: class CharRange
+12 errors
+-------------------------------
+
+
+
